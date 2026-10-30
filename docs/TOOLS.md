@@ -41,7 +41,7 @@ Abre uma janela do Google Chrome para o usuário entrar na conta da Shein e guar
 | --- | --- | --- | --- |
 | `timeout_seconds` | integer (≥ 60, ≤ 900) | — | Tempo máximo esperando o login (default 300) |
 | `fresh` | boolean | — | Apaga o perfil do navegador de automação antes (login do zero; no import, a Shein passa a ver um dispositivo novo) |
-| `from_browser` | `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` | — | Importa os cookies de um navegador já logado (só macOS) em vez de abrir uma janela |
+| `from_browser` | `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` | — | Importa os cookies de um navegador já logado (só macOS) em vez de abrir uma janela |
 
 ## `doctor`
 

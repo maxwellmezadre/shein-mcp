@@ -134,7 +134,7 @@ Todas opcionais. A tabela completa está em
 | `SHEIN_CONFIG_DIR` | `~/.config/shein-mcp` | Onde ficam sessão, chave e cache |
 | `SHEIN_BASE_URL` | `https://br.shein.com` | A loja (outro país muda aqui) |
 | `SHEIN_TRANSPORT` | `auto` | `auto` \| `fetch` \| `browser` |
-| `SHEIN_IMPORT_BROWSER` | — | `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
+| `SHEIN_IMPORT_BROWSER` | — | `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
 | `SHEIN_READ_ONLY` | `0` | Não registra as tools que escrevem em disco |
 | `SHEIN_EXPORT_DIR` | `~/Downloads/shein-export` | O único diretório onde `export` escreve |
 

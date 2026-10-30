@@ -30,7 +30,7 @@ Chromium ou Edge.
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-shein login --from-browser chrome   # arc | chrome | chromium | brave | edge
+shein login --from-browser chrome   # dia | arc | chrome | chromium | brave | edge
 ```
 
 É o caminho mais rápido se você já usa a Shein num desses navegadores. O
