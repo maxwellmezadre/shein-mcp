@@ -14,7 +14,7 @@ export const login = defineTool({
   description:
     "Abre uma janela do Google Chrome para o usuário entrar na conta da Shein e guarda a sessão " +
     "cifrada (a senha nunca passa por aqui). Bloqueia até o login terminar, até 15 minutos. " +
-    "Com from_browser (ou SHEIN_IMPORT_BROWSER), importa a sessão de um navegador já logado (Arc, Chrome… só macOS) " +
+    "Com from_browser (ou SHEIN_IMPORT_BROWSER), importa a sessão de um navegador já logado (Nook, Arc, Chrome… só macOS) " +
     "em vez de abrir a janela. Prefira o comando de terminal `shein login` quando o cliente MCP tiver timeout curto.",
   readOnly: false,
   input: Type.Object({
@@ -34,7 +34,10 @@ export const login = defineTool({
     from_browser: Type.Optional(
       Type.Union(
         IMPORT_BROWSERS.map((browser) => Type.Literal(browser)),
-        { description: "Importa os cookies de um navegador já logado (só macOS) em vez de abrir uma janela" },
+        {
+          description:
+            "Importa os cookies de um navegador já logado (macOS; Nook direto, os Chromium via Keychain) em vez de abrir uma janela",
+        },
       ),
     ),
   }),

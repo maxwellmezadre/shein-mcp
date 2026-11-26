@@ -30,14 +30,18 @@ Chromium ou Edge.
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-shein login --from-browser chrome   # dia | arc | chrome | chromium | brave | edge
+shein login --from-browser chrome   # nook | dia | arc | chrome | chromium | brave | edge
 ```
 
-É o caminho mais rápido se você já usa a Shein num desses navegadores. O
-Chromium no macOS cifra os cookies com uma chave guardada no Keychain ("Chrome
-Safe Storage"). O comando pede essa chave ao sistema (o macOS mostra o diálogo
-de permissão uma vez), decifra os cookies da Shein e salva o jar. Nenhuma
-janela é aberta e nenhuma senha é armazenada. `SHEIN_IMPORT_BROWSER` torna
+É o caminho mais rápido se você já usa a Shein num desses navegadores. No Nook
+(WebKit), lê os cookies que ele grava sem criptografia em
+`~/Library/WebKit/com.gstudios.nook` e os de sessão em
+`~/Library/Application Support/com.gstudios.nook/SessionCookies`, sem Keychain;
+a sessão usa o user agent do Safari instalado, como o Nook. O Chromium no macOS
+cifra os cookies com uma chave guardada no Keychain ("Chrome Safe Storage"). O
+comando pede essa chave ao sistema (o macOS mostra o diálogo de permissão uma
+vez), decifra os cookies da Shein e salva o jar. Nenhuma janela é aberta e
+nenhuma senha é armazenada. `SHEIN_IMPORT_BROWSER` torna
 isso o padrão do `login`.
 
 Efeito colateral: a sessão passa a ser compartilhada com aquele navegador. Se
