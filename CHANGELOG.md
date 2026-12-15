@@ -5,6 +5,12 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Removed
+
+- `shein login --from-browser` e `SHEIN_IMPORT_BROWSER` não importam mais do
+  Nook, do Dia, do Arc nem do Brave: sobram `chrome`, `chromium` e `edge`. Sem
+  `--import-browser`, `bun run setup` usa o Chrome quando ele está instalado.
+
 ## [0.2.0] - 2026-09-07
 
 ### Changed

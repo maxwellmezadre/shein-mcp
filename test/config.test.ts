@@ -68,9 +68,9 @@ describe("loadConfig validation", () => {
     expect(() => loadConfig({ ...base, SHEIN_BROWSER_CHANNEL: "safari" })).toThrow(
       /chrome\|chromium\|msedge/,
     );
-    expect(() => loadConfig({ ...base, SHEIN_IMPORT_BROWSER: "safari" })).toThrow(/arc\|chrome/);
+    expect(() => loadConfig({ ...base, SHEIN_IMPORT_BROWSER: "safari" })).toThrow(/chrome\|chromium\|edge/);
     expect(loadConfig({ ...base, SHEIN_TRANSPORT: "Browser" }).transport).toBe("browser");
-    expect(loadConfig({ ...base, SHEIN_IMPORT_BROWSER: "arc" }).importBrowser).toBe("arc");
+    expect(loadConfig({ ...base, SHEIN_IMPORT_BROWSER: "edge" }).importBrowser).toBe("edge");
   });
 
   test("rejects a non-http base url and strips trailing slashes", () => {

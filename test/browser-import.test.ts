@@ -39,7 +39,7 @@ afterEach(() => {
 type Row = { host: string; name: string; value: string; path?: string; expires?: number; secure?: number; httpOnly?: number; sameSite?: number };
 
 function chromiumCookieDb(rows: Row[], version = "24"): string {
-  const dir = mkdtempSync(join(tmpdir(), "shein-arc-"));
+  const dir = mkdtempSync(join(tmpdir(), "shein-cookies-"));
   dirs.push(dir);
   const path = join(dir, "Cookies");
   const db = new Database(path);
@@ -97,9 +97,9 @@ describe("crypto primitives", () => {
 
 describe("browser locations", () => {
   test("maps browsers to their cookie database and keychain service", () => {
-    expect(cookieDbPath("arc", "/Users/me")).toBe("/Users/me/Library/Application Support/Arc/User Data/Default/Cookies");
+    expect(cookieDbPath("edge", "/Users/me")).toBe("/Users/me/Library/Application Support/Microsoft Edge/Default/Cookies");
     expect(cookieDbPath("chrome", "/Users/me")).toBe("/Users/me/Library/Application Support/Google/Chrome/Default/Cookies");
-    expect(keychainService("arc")).toBe("Arc Safe Storage");
+    expect(keychainService("edge")).toBe("Microsoft Edge Safe Storage");
     expect(keychainService("chrome")).toBe("Chrome Safe Storage");
   });
 
@@ -162,13 +162,13 @@ describe("importFromBrowser", () => {
     const lastVersionPath = join(configDir, "..", "Last Version");
     writeFileSync(lastVersionPath, "152.0.7977.836\n");
     const services: string[] = [];
-    const result = await importFromBrowser(ctx, { browser: "arc" }, {
+    const result = await importFromBrowser(ctx, { browser: "chrome" }, {
       platform: "darwin",
       readKeychainPassword: async (service) => (services.push(service), "pw"),
       dbPath,
       lastVersionPath,
     });
-    expect(services).toEqual(["Arc Safe Storage"]);
+    expect(services).toEqual(["Chrome Safe Storage"]);
     expect(result).toMatchObject({ memberId: "123", cookieCount: 2, httpOnlyCount: 1 });
     const saved = ctx.session.load();
     expect(saved?.userAgent).toContain("Chrome/152.0.0.0");
@@ -181,7 +181,7 @@ describe("importFromBrowser", () => {
     mkdirSync(profileDir, { recursive: true });
     writeFileSync(join(profileDir, "Cookies"), "old device state");
     const dbPath = chromiumCookieDb([{ host: ".shein.com", name: "memberId", value: "123" }]);
-    await importFromBrowser(ctx, { browser: "arc", fresh: true }, { platform: "darwin", readKeychainPassword: async () => "pw", dbPath });
+    await importFromBrowser(ctx, { browser: "chrome", fresh: true }, { platform: "darwin", readKeychainPassword: async () => "pw", dbPath });
     expect(existsSync(profileDir)).toBe(false);
     expect(ctx.session.load()?.cookies.map((cookie) => cookie.name)).toEqual(["memberId"]);
   });
@@ -189,7 +189,7 @@ describe("importFromBrowser", () => {
   test("refuses when the browser is not logged in to Shein", async () => {
     const { ctx } = importContext();
     const dbPath = chromiumCookieDb([{ host: ".shein.com", name: "language", value: "br" }]);
-    const error = await importFromBrowser(ctx, { browser: "arc" }, { platform: "darwin", readKeychainPassword: async () => "pw", dbPath }).catch((caught: unknown) => caught);
+    const error = await importFromBrowser(ctx, { browser: "chrome" }, { platform: "darwin", readKeychainPassword: async () => "pw", dbPath }).catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(LoginError);
     expect((error as Error).message).toMatch(/logad/i);
     expect(ctx.session.load()).toBeNull();
@@ -197,6 +197,6 @@ describe("importFromBrowser", () => {
 
   test("only macOS is supported for now", async () => {
     const { ctx } = importContext();
-    await expect(importFromBrowser(ctx, { browser: "arc" }, { platform: "linux", readKeychainPassword: async () => "pw" })).rejects.toThrow(/macOS/);
+    await expect(importFromBrowser(ctx, { browser: "chrome" }, { platform: "linux", readKeychainPassword: async () => "pw" })).rejects.toThrow(/macOS/);
   });
 });

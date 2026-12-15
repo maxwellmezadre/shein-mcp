@@ -61,8 +61,8 @@ const REPORT_EVERY_MS = 30_000;
 
 export const PLAYWRIGHT_HINT =
   "Instale o Google Chrome, ou rode `bunx playwright install chromium` e use " +
-  "SHEIN_BROWSER_CHANNEL=chromium. Sem navegador nenhum, `shein login --from-browser arc` " +
-  "(ou chrome) importa a sessão de um navegador em que você já está logado.";
+  "SHEIN_BROWSER_CHANNEL=chromium. Sem navegador nenhum, `shein login --from-browser chrome` " +
+  "(ou edge) importa a sessão de um navegador em que você já está logado.";
 
 /** Runs inside the page: the orders page only ships `order_list` to a logged-in user. */
 export const LOGIN_PROBE_SCRIPT = "!!(window.gbRawData && Array.isArray(window.gbRawData.order_list))";

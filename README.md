@@ -77,10 +77,9 @@ shein login                        # abre o Google Chrome para você entrar
 shein login --from-browser chrome  # importa a sessão de um navegador já logado (macOS)
 ```
 
-O segundo é o mais rápido se você já usa a Shein no Nook, no Chrome, no Arc, no
-Brave ou no Edge: ele lê os cookies direto do Nook, ou pelo Keychain nos
-Chromium (o macOS pede permissão uma vez), e não abre janela nenhuma. A sessão
-é gravada cifrada com AES-256-GCM em
+O segundo é o mais rápido se você já usa a Shein no Chrome, no Chromium ou no
+Edge: ele lê os cookies pelo Keychain (o macOS pede permissão uma vez) e não
+abre janela nenhuma. A sessão é gravada cifrada com AES-256-GCM em
 `~/.config/shein-mcp/session.enc` (0600). Detalhes em [`docs/LOGIN.md`](docs/LOGIN.md).
 
 ## Uso — CLI
@@ -135,7 +134,7 @@ Todas opcionais. A tabela completa está em
 | `SHEIN_CONFIG_DIR` | `~/.config/shein-mcp` | Onde ficam sessão, chave e cache |
 | `SHEIN_BASE_URL` | `https://br.shein.com` | A loja (outro país muda aqui) |
 | `SHEIN_TRANSPORT` | `auto` | `auto` \| `fetch` \| `browser` |
-| `SHEIN_IMPORT_BROWSER` | — | `nook` \| `dia` \| `arc` \| `chrome` \| `chromium` \| `brave` \| `edge` |
+| `SHEIN_IMPORT_BROWSER` | — | `chrome` \| `chromium` \| `edge` |
 | `SHEIN_READ_ONLY` | `0` | Não registra as tools que escrevem em disco |
 | `SHEIN_EXPORT_DIR` | `~/Downloads/shein-export` | O único diretório onde `export` escreve |
 

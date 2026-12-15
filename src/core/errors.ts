@@ -3,7 +3,7 @@
 // CLI) branch on the *kind* of failure without parsing text.
 
 export const LOGIN_HINT =
-  "Rode `shein login` no terminal (login manual no navegador) ou `shein login --from-browser arc`.";
+  "Rode `shein login` no terminal (login manual no navegador) ou `shein login --from-browser chrome`.";
 
 /**
  * The `bff-api` answered with a `code` other than "0". `code` is stable across
