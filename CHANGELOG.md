@@ -5,11 +5,17 @@ versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Added
+
+- Importar a sessão do navegador Ardia (`ardia`).
+- Sem `--from-browser` e sem `SHEIN_IMPORT_BROWSER`, o `login` importa do navegador
+  padrão do macOS quando ele é suportado. `SHEIN_IMPORT_BROWSER=none` mantém
+  a janela de login.
+
 ### Removed
 
 - `shein login --from-browser` e `SHEIN_IMPORT_BROWSER` não importam mais do
-  Nook, do Dia, do Arc nem do Brave: sobram `chrome`, `chromium` e `edge`. Sem
-  `--import-browser`, `bun run setup` usa o Chrome quando ele está instalado.
+  Nook, do Dia, do Arc nem do Brave.
 
 ## [0.2.0] - 2026-09-07
 

@@ -30,15 +30,18 @@ Chromium ou Edge.
 ## Importando de um navegador já logado (macOS)
 
 ```sh
-shein login --from-browser chrome   # chrome | chromium | edge
+shein login --from-browser chrome   # chrome | chromium | edge | ardia
 ```
+
+Sem `--from-browser`, o `login` importa do navegador padrão do macOS quando ele é um
+desses. Se não for, abre a janela. `SHEIN_IMPORT_BROWSER` fixa um navegador, e
+`SHEIN_IMPORT_BROWSER=none` usa sempre a janela.
 
 É o caminho mais rápido se você já usa a Shein num desses navegadores. O
 Chromium no macOS cifra os cookies com uma chave guardada no Keychain ("Chrome
 Safe Storage"). O comando pede essa chave ao sistema (o macOS mostra o diálogo
 de permissão uma vez), decifra os cookies da Shein e salva o jar. Nenhuma
-janela é aberta e nenhuma senha é armazenada. `SHEIN_IMPORT_BROWSER` torna
-isso o padrão do `login`.
+janela é aberta e nenhuma senha é armazenada.
 
 Efeito colateral: a sessão passa a ser compartilhada com aquele navegador. Se
 a Shein rotacionar um cookie de um lado, o outro pode expirar; importar de

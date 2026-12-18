@@ -85,7 +85,7 @@ export async function runCli(argv: string[], version: string): Promise<void> {
       }),
     (cmd) =>
       cmd
-        .option("--from-browser <navegador>", "chrome | chromium | edge")
+        .option("--from-browser <navegador>", "chrome | chromium | edge | ardia")
         .option("--fresh", "Apaga o perfil do navegador de automação antes")
         .option("--timeout <segundos>", "Tempo máximo esperando o login"),
   );

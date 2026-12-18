@@ -73,13 +73,14 @@ Chrome vem do sistema.
 A senha nunca passa por aqui. Dois caminhos:
 
 ```sh
-shein login                        # abre o Google Chrome para você entrar
+shein login                        # usa o navegador padrão do macOS, ou abre o Chrome
 shein login --from-browser chrome  # importa a sessão de um navegador já logado (macOS)
 ```
 
-O segundo é o mais rápido se você já usa a Shein no Chrome, no Chromium ou no
-Edge: ele lê os cookies pelo Keychain (o macOS pede permissão uma vez) e não
-abre janela nenhuma. A sessão é gravada cifrada com AES-256-GCM em
+O segundo é o mais rápido se você já usa a Shein no Chrome, no Chromium, no Edge ou
+no Ardia: ele lê os cookies pelo Keychain (o macOS pede permissão uma vez) e não
+abre janela nenhuma. Se um deles é o navegador padrão do macOS, o `login` sem
+opções já importa dele. A sessão é gravada cifrada com AES-256-GCM em
 `~/.config/shein-mcp/session.enc` (0600). Detalhes em [`docs/LOGIN.md`](docs/LOGIN.md).
 
 ## Uso — CLI
@@ -134,7 +135,7 @@ Todas opcionais. A tabela completa está em
 | `SHEIN_CONFIG_DIR` | `~/.config/shein-mcp` | Onde ficam sessão, chave e cache |
 | `SHEIN_BASE_URL` | `https://br.shein.com` | A loja (outro país muda aqui) |
 | `SHEIN_TRANSPORT` | `auto` | `auto` \| `fetch` \| `browser` |
-| `SHEIN_IMPORT_BROWSER` | — | `chrome` \| `chromium` \| `edge` |
+| `SHEIN_IMPORT_BROWSER` | navegador padrão do macOS | Navegador de onde o `login` importa a sessão (macOS): `chrome`, `chromium`, `edge` ou `ardia`; `none` abre a janela |
 | `SHEIN_READ_ONLY` | `0` | Não registra as tools que escrevem em disco |
 | `SHEIN_EXPORT_DIR` | `~/Downloads/shein-export` | O único diretório onde `export` escreve |
 

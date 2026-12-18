@@ -14,7 +14,7 @@ lista todos os problemas de uma vez.
 | `SHEIN_READ_ONLY` | `0` | Não registra `login`, `sync` e `export` |
 | `SHEIN_COMPACT` | `0` | Respostas mínimas por padrão nas tools que aceitam `compact` |
 | `SHEIN_BROWSER_CHANNEL` | `chrome` | `chrome` \| `chromium` \| `msedge` |
-| `SHEIN_IMPORT_BROWSER` | — | Navegador padrão do `login` sem janela (só macOS) |
+| `SHEIN_IMPORT_BROWSER` | navegador padrão do macOS | Navegador de onde o `login` importa a sessão (macOS): `chrome`, `chromium`, `edge` ou `ardia`; `none` abre a janela |
 | `SHEIN_MIN_INTERVAL_MS` | `1000` | Intervalo mínimo entre requisições |
 | `SHEIN_JITTER_MS` | `500` | Variação aleatória somada ao intervalo |
 | `SHEIN_HTTP_TIMEOUT_MS` | `30000` | Timeout de cada requisição |
@@ -63,8 +63,7 @@ Claude Desktop ou qualquer cliente que leia `mcpServers`:
     "shein": {
       "type": "stdio",
       "command": "/Users/voce/.local/bin/shein",
-      "args": ["mcp"],
-      "env": { "SHEIN_IMPORT_BROWSER": "chrome" }
+      "args": ["mcp"]
     }
   }
 }

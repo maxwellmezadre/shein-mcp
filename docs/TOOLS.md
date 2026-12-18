@@ -33,7 +33,7 @@ Diz se há uma sessão da Shein salva e o que ela cobre (memberId, idade, valida
 
 ## `login`
 
-Abre uma janela do Google Chrome para o usuário entrar na conta da Shein e guarda a sessão cifrada (a senha nunca passa por aqui). Bloqueia até o login terminar, até 15 minutos. Com from_browser (ou SHEIN_IMPORT_BROWSER), importa a sessão de um navegador já logado (Chrome, Chromium ou Edge, só macOS) em vez de abrir a janela. Prefira o comando de terminal `shein login` quando o cliente MCP tiver timeout curto.
+Abre uma janela do Google Chrome para o usuário entrar na conta da Shein e guarda a sessão cifrada (a senha nunca passa por aqui). Bloqueia até o login terminar, até 15 minutos. Com from_browser (ou SHEIN_IMPORT_BROWSER), importa a sessão de um navegador já logado (Chrome, Chromium, Edge ou Ardia, só macOS) em vez de abrir a janela. Prefira o comando de terminal `shein login` quando o cliente MCP tiver timeout curto.
 
 **Escreve em disco/cache:** sim
 
@@ -41,7 +41,7 @@ Abre uma janela do Google Chrome para o usuário entrar na conta da Shein e guar
 | --- | --- | --- | --- |
 | `timeout_seconds` | integer (≥ 60, ≤ 900) | — | Tempo máximo esperando o login (default 300) |
 | `fresh` | boolean | — | Apaga o perfil do navegador de automação antes (login do zero; no import, a Shein passa a ver um dispositivo novo) |
-| `from_browser` | `chrome` \| `chromium` \| `edge` | — | Importa os cookies de um navegador já logado (macOS, via Keychain) em vez de abrir uma janela |
+| `from_browser` | `chrome` \| `chromium` \| `edge` \| `ardia` | — | Importa os cookies de um navegador já logado (macOS, via Keychain) em vez de abrir uma janela; sem isto, usa o navegador padrão do macOS, se suportado |
 
 ## `doctor`
 
